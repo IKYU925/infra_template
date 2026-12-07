@@ -97,7 +97,7 @@ jobs:
             echo "::notice::AWS_PLAN_ROLE_ARN 이 없어 ${{ matrix.env }} plan 을 건너뜁니다."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         if: steps.guard.outputs.skip != 'true'
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
@@ -149,7 +149,7 @@ jobs:
             echo "::notice::AWS_APPLY_ROLE_ARN 이 없어 apply 를 건너뜁니다."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         if: steps.guard.outputs.skip != 'true'
         with:
           role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
